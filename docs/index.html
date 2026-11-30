@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Las 10.000 empresas más grandes de Colombia (con datos incluidos) · Limpieza y análisis 2021–2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-datos="datos/base_limpia_modulo2.csv">
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__kicker">Informe ejecutivo · Superintendencias de Colombia · 2021–2025</p>
+      <h1>Las 10.000 empresas más grandes de Colombia</h1>
+      <p class="hero__sub">Limpieza documentada de los datos, análisis de tamaño, concentración, rentabilidad, endeudamiento y evolución con el gráfico recomendado para cada pregunta, y el contexto del negocio con las decisiones que permite tomar.</p>
+      <p class="hero__nota">Todo se procesa en tu navegador: los archivos no salen de tu equipo.</p>
+    </div>
+  </header>
+
+  <section class="panel-control" aria-label="Carga de datos y ejecución">
+    <article class="tarjeta-carga">
+      <div class="tarjeta-carga__head">
+        <span class="insignia">Módulo 1</span>
+        <h2>Limpieza de datos</h2>
+        <p>Carga el CSV original y ejecuta los 16 pasos de limpieza, con la justificación de cada método.</p>
+      </div>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Cargar el CSV original">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong>Cargar archivo original</strong>
+        <span><code>EMPRESAS_GRANDES_COLOMBIA.csv</code> · arrastra o haz clic</span>
+        <input id="archivo" type="file" accept=".csv,text/csv" hidden>
+      </div>
+      <p id="estadoCarga" class="estado-carga" aria-live="polite">Aún no se ha cargado ningún archivo.</p>
+      <div class="tarjeta-carga__acciones">
+        <label class="control control--fila" title="Ingresos y activos mínimos (billones de COP) para considerar confiables los ratios">Umbral de confiabilidad
+          <span class="input-unidad"><input id="umbral" type="number" min="0.05" max="10" step="0.05" value="0.5"><span>billones</span></span>
+        </label>
+        <div class="botones">
+          <button id="btnTodo" class="btn btn--primary" disabled>Ejecutar todos los pasos</button>
+          <button id="btnReiniciar" class="btn" disabled>Reiniciar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-carga">
+      <div class="tarjeta-carga__head">
+        <span class="insignia insignia--dorada">Módulo 2</span>
+        <h2>Preguntas de análisis</h2>
+        <p>Usa la base limpia del módulo 1 o carga directamente el CSV limpio, sin repetir la limpieza.</p>
+      </div>
+      <div id="dropzone2" class="dropzone" tabindex="0" role="button" aria-label="Cargar la base limpia">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong>Cargar base limpia</strong>
+        <span><code>empresas_grandes_colombia_limpio.csv</code> · arrastra o haz clic</span>
+        <input id="archivo2" type="file" accept=".csv,text/csv" hidden>
+      </div>
+      <p id="m2Fuente" class="estado-carga" aria-live="polite">Sin datos. Completa el módulo 1 o carga el CSV de la base limpia.</p>
+      
+      <div class="tarjeta-carga__acciones">
+        <label class="control control--fila">Año de análisis <select id="m2Anio" disabled></select></label>
+        <div class="botones">
+          <button id="btnTodas" class="btn btn--primary" disabled>Ejecutar todas las preguntas</button>
+        </div>
+      </div>
+    </article>
+    <article class="tarjeta-carga tarjeta-carga--m3">
+      <div class="tarjeta-carga__head">
+        <span class="insignia insignia--noche">Módulo 3</span>
+        <h2>Contexto y decisiones</h2>
+        <p>Contexto económico, hallazgos, recomendaciones y decisiones que permite tomar el dataset.</p>
+      </div>
+      <div id="zonaM3" class="zona-m3">
+        <svg id="iconoM3" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>
+        <strong id="zonaM3Titulo">Bloqueado</strong>
+        <span id="zonaM3Txt">Se activa al ejecutar las 9 preguntas del módulo 2</span>
+      </div>
+      <p id="m3Estado" class="estado-carga" aria-live="polite">0 de 9 preguntas ejecutadas.</p>
+      <div class="tarjeta-carga__acciones">
+        <div class="botones"><button id="btnContexto" class="btn btn--primary" disabled>Ver contexto y decisiones</button></div>
+      </div>
+    </article>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" role="tab" data-tab="limpieza" aria-selected="true">Módulo 1 · Limpieza de datos</button>
+    <button class="tab" role="tab" data-tab="preguntas" aria-selected="false">Módulo 2 · Preguntas de análisis</button>
+    <button class="tab tab--bloqueada" role="tab" data-tab="contexto" aria-selected="false" aria-disabled="true"><svg class="candado" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Módulo 3 · Contexto y decisiones</button>
+    <button class="tab" role="tab" data-tab="registro" aria-selected="false">Registro y exportación</button>
+  </nav>
+
+  <main>
+    <!-- MÓDULO 1 -->
+    <section id="tab-limpieza" class="tabpanel is-active" role="tabpanel">
+      <div class="limpieza">
+        <aside class="pasos"><h2>Pasos de limpieza</h2><ol id="listaPasos"></ol></aside>
+        <article id="detallePaso" class="detalle"></article>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2 -->
+    <section id="tab-preguntas" class="tabpanel" role="tabpanel">
+      <div class="limpieza">
+        <aside class="pasos"><h2>Preguntas</h2><ol id="listaPreguntas"></ol></aside>
+        <article id="detallePregunta" class="detalle"></article>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3 -->
+    <section id="tab-contexto" class="tabpanel" role="tabpanel">
+      <div class="limpieza">
+        <aside class="pasos"><h2>Contexto del negocio</h2><ol id="listaContexto"></ol></aside>
+        <article id="detalleContexto" class="detalle"></article>
+      </div>
+    </section>
+
+    <!-- REGISTRO Y EXPORTACIÓN -->
+    <section id="tab-registro" class="tabpanel" role="tabpanel">
+      <div class="bloque">
+        <h2>Exportar resultados</h2>
+        <p class="muted">Disponible al terminar la limpieza. El CSV usa coma como separador y punto como decimal (UTF-8 con BOM). En Excel con configuración regional de Colombia, ábrelo desde <em>Datos → Desde texto/CSV</em>.</p>
+        <div class="exportar">
+          <button class="btn btn--primary" data-export="limpio" disabled>Base limpia (.csv)</button>
+          <button class="btn" data-export="diccionario" disabled>Diccionario de datos (.csv)</button>
+          <button class="btn" data-export="registro" disabled>Registro de limpieza (.csv)</button>
+        </div>
+      </div>
+      <div class="bloque"><h2>Resumen de calidad: antes y después</h2><div id="resumenCalidad"><p class="muted">Aún no se ha ejecutado la limpieza.</p></div></div>
+      <div class="bloque"><h2>Registro de limpieza</h2><div id="tablaRegistro"><p class="muted">Cada paso ejecutado agrega aquí las acciones realizadas y los registros afectados.</p></div></div>
+      <div class="bloque"><h2>Diccionario de datos</h2><div id="tablaDiccionario"><p class="muted">Se genera en el paso 16.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="pie">Fuente: Superintendencias de Colombia (Supersociedades, Supersalud, Supertransporte, Supervigilancia, Superservicios, Superfinanciera) · Cifras en billones de pesos colombianos (COP), valores nominales.</footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" aria-live="polite" hidden></div>
+  <div id="ocupado" class="ocupado" hidden><div class="ocupado__caja"><span class="spinner"></span><span id="ocupadoTxt">Procesando…</span></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

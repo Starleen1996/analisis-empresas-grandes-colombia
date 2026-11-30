@@ -1,0 +1,42 @@
+﻿columna,tipo,descripcion
+nit,str,NIT de la empresa sin comas (texto). Llave de la empresa
+razon_social,str,Razón social reportada ese año (normalizada)
+razon_social_actual,str,Razón social del año más reciente del NIT (para agrupar)
+anio,int64,Año de corte de los estados financieros
+supervisor,str,Superintendencia que supervisa la empresa
+region,str,Región recalculada desde el departamento (tabla fija)
+region_original,str,Región tal como venía en la fuente
+departamento,str,Departamento de domicilio corregido
+ciudad,str,Ciudad de domicilio normalizada
+ciiu,str,Código CIIU Rev. 4 a 4 dígitos
+ciiu_division,int64,Primeros 2 dígitos del CIIU
+ciiu_seccion,str,Sección CIIU (letra A-U)
+macrosector,str,Macrosector reportado en la fuente
+ingresos_billones,float64,"Ingresos operacionales, billones de COP"
+ganancia_billones,float64,"Ganancia (pérdida) neta, billones de COP"
+activos_billones,float64,"Total activos, billones de COP"
+pasivos_billones,float64,"Total pasivos, billones de COP"
+patrimonio_billones,float64,"Total patrimonio, billones de COP"
+log10_ingresos,float64,Logaritmo base 10 de los ingresos
+margen_neto,float64,Ganancia / ingresos (solo si ratios_confiables)
+roa,float64,Ganancia / activos (solo si ratios_confiables)
+roe,float64,Ganancia / patrimonio (solo si ratios_confiables y patrimonio > 0)
+endeudamiento,float64,Pasivos / activos (si activos > 0)
+tiene_perdida,bool,Ganancia < 0 (detecta pérdidas ≥ 5.000 millones)
+patrimonio_negativo,bool,Patrimonio < 0
+anios_en_top,int64,Número de años (1-5) en que la empresa está en el top 10.000
+en_los_5_anios,bool,True si la empresa aparece los 5 años (panel balanceado)
+ranking_ingresos,int64,Posición por ingresos dentro del año (1 = mayor)
+crecimiento_ingresos,float64,Variación de ingresos vs. año anterior (si ingresos previos ≥ umbral)
+ratios_confiables,bool,Ingresos y activos ≥ 0.5 billones; ratios sin distorsión por redondeo
+flag_ciudad_ambigua,bool,Ciudad registrada como 'ANTIOQUIA'
+flag_cambio_macrosector,bool,El NIT cambia de macrosector entre años
+flag_cambio_region,bool,El NIT cambia de región entre años
+flag_ecuacion_contable,bool,"Activos ≠ Pasivos + Patrimonio (tolerancia 0,02)"
+flag_ingresos_cero_redondeo,bool,Ingresos = 0 por redondeo
+flag_ganancia_cero_redondeo,bool,Ganancia = 0 por redondeo (|valor real| < 5.000 millones)
+flag_activos_cero_redondeo,bool,Activos = 0 por redondeo
+flag_pasivos_cero_redondeo,bool,Pasivos = 0 por redondeo
+flag_patrimonio_cero_redondeo,bool,Patrimonio = 0 por redondeo
+flag_atipico_ingresos,bool,"Ingresos atípicamente altos (IQR sobre log10, por año)"
+flag_ratio_extremo,bool,"|Margen| > 100 %, |ROE| > 200 % o endeudamiento > 1,5"

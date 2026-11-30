@@ -1,0 +1,41 @@
+﻿paso,acción,registros_afectados
+2,Columnas renombradas a snake_case,50000
+3,ingresos_billones convertido a número (no convertibles: 0),50000
+3,ganancia_billones convertido a número (no convertibles: 0),50000
+3,activos_billones convertido a número (no convertibles: 0),50000
+3,pasivos_billones convertido a número (no convertibles: 0),50000
+3,patrimonio_billones convertido a número (no convertibles: 0),50000
+4,CIIU rellenado con cero a la izquierda (4 dígitos),3092
+4,NIT y año convertidos; sección CIIU derivada,50000
+5,razon_social normalizado,1738
+5,supervisor normalizado,0
+5,region_original normalizado,33975
+5,departamento normalizado,0
+5,ciudad normalizado,2169
+5,macrosector normalizado,3854
+6,Departamento/ciudad invertidos (Montería-Córdoba),2
+6,Ciudad registrada como departamento,2
+6,Variantes de nombre de departamento unificadas,3629
+7,"BOGOTA, D.C. -> BOGOTA D.C.",19755
+7,Ciudad = 'ANTIOQUIA' marcada como ambigua (no se modifica),11
+8,Región recalculada desde el departamento,2532
+9,Registros cuyo nombre difiere del nombre actual,9012
+9,flag_cambio_macrosector (NIT: 400),1694
+9,flag_cambio_region (NIT: 167),684
+10,Filas que NO cumplen Activos = Pasivos + Patrimonio,0
+11,ingresos_billones = 0 (cero por redondeo),0
+11,ganancia_billones = 0 (cero por redondeo),35167
+11,activos_billones = 0 (cero por redondeo),1429
+11,pasivos_billones = 0 (cero por redondeo),7402
+11,patrimonio_billones = 0 (cero por redondeo),9765
+11,Registros con ratios confiables (ingresos y activos ≥ 0.5),1809
+12,margen_neto calculado,1809
+12,roa calculado,1809
+12,roe calculado,1757
+12,endeudamiento calculado,48571
+12,Registros con pérdida detectable,2150
+12,Registros con patrimonio negativo detectable,780
+13,Registros de empresas presentes los 5 años,29585
+13,Crecimiento anual de ingresos calculado,2015
+14,"Atípicos de ingresos (IQR sobre log10, por año)",1818
+14,Ratios extremos para revisión,305
